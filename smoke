@@ -14,12 +14,17 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
 
-revision=b85d1c548e820a01d71956bd3ba1810862eadd7b
+revision=$(git -C "$engine" rev-parse HEAD)
 echo "Testing siteconf $revision"
 git -C "$engine" archive --format=tar "$revision" > "$work/source.tar"
 tar -xf "$work/source.tar" -C "$work"
 
-for package in codesets textdomain gengenlib genlib template-provider siteconf-l10n siteconf
+set -- codesets textdomain gengenlib genlib template-provider siteconf-l10n siteconf
+if [ -f "$work/siteconf-ninja/Makefile.PL" ] && command -v "${NINJA:-ninja}" >/dev/null 2>&1; then
+    set -- "$@" siteconf-ninja
+fi
+
+for package
 do (
     echo "Testing $package"
     cd "$work/$package"

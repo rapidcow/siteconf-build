@@ -8,7 +8,8 @@
 [![NetBSD](https://github.com/rapidcow/siteconf-build/actions/workflows/netbsd.yml/badge.svg?branch=master)](https://github.com/rapidcow/siteconf-build/actions/workflows/netbsd.yml?query=branch%3Amaster)
 [![Solaris](https://github.com/rapidcow/siteconf-build/actions/workflows/solaris.yml/badge.svg?branch=master)](https://github.com/rapidcow/siteconf-build/actions/workflows/solaris.yml?query=branch%3Amaster)
 
-Run `make test` for all seven Perl packages in siteconf.
+Run `make test` for the seven core siteconf packages and, when Ninja is available,
+the `siteconf-ninja` extension.
 
 ## Run locally
 
@@ -24,15 +25,15 @@ offline. [Build dependencies](.github/workflows/)
 
 ## Run on GitHub
 
-Separate workflows test the same seven packages on Ubuntu 24.04, macOS 15 (Intel), Alpine
+Separate workflows test these packages on Ubuntu 24.04, macOS 15 (Intel), Alpine
 Linux 3.23, rolling Arch Linux, FreeBSD, NetBSD, and Solaris. Alpine and Arch each run inside their
 own distribution’s container on an Ubuntu runner. The BSD and Solaris jobs boot guest VMs and cache their installed dependencies.
 Click a platform’s badge to see its runs.
 
 Pushes, pull requests, and the weekly Monday run at 06:23 UTC test siteconf
-commit `98222e3e1e6dded286f0854609815167c2f50463`.
+commit `81c97c76d852c67be1ab67463aff88ae670afa45`.
 To test another revision, use **Run workflow** and enter a branch, tag or commit
-from rapidcow/siteconf that contains the seven package directories.
+from rapidcow/siteconf that contains the core package directories.
 The job needs only read access and uses no deployment credentials.
 
 ## Reading a failure
