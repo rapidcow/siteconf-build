@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Update the siteconf revision used by CI."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("commit", nargs="?", help="full commit SHA (default: upstream master)")
+args = parser.parse_args()
+revision = args.commit
+if revision is None:
+    result = subprocess.check_output(
+        ["git", "ls-remote", "--exit-code", "https://github.com/rapidcow/siteconf.git",
+         "refs/heads/master"], text=True
+    )
+    revision = result.split()[0]
+if not re.fullmatch("[0-9a-fA-F]{40}", revision):
+    parser.error("expected a full 40-digit commit SHA")
+revision = revision.lower()
+
+root = Path(__file__).resolve().parent
+readme = root / "README.md"
+sha = r"[0-9a-f]{40}"
+targets = {readme: [rf"(?<=^commit `){sha}(?=`\.$)"]}
+for path in sorted((root / ".github/workflows").glob("*.yml")):
+    if "repository: rapidcow/siteconf" in path.read_text():
+        targets[path] = [
+            rf"(?<=        default: ){sha}$",
+            rf"(?<=inputs\.siteconf_ref \|\| '){sha}(?=' \}}\}})",
+        ]
+if len(targets) == 1:
+    parser.error("no siteconf workflows found")
+
+changes = {}
+for path, patterns in targets.items():
+    original = updated = path.read_text()
+    for pattern in patterns:
+        updated, count = re.subn(pattern, revision, updated, flags=re.MULTILINE)
+        if count != 1:
+            parser.error(f"expected one matching revision in {path}, found {count}")
+    if updated != original:
+        changes[path] = updated
+for path, updated in changes.items():
+    path.write_text(updated)
+print(f"siteconf {revision} ({len(changes)} files updated)")

@@ -31,10 +31,17 @@ own distribution’s container on an Ubuntu runner. The BSD and Solaris jobs boo
 Click a platform’s badge to see its runs.
 
 Pushes, pull requests, and the weekly Monday run at 06:23 UTC test siteconf
-commit `81c97c76d852c67be1ab67463aff88ae670afa45`.
+commit `5d8933aaedb7cf59a149a5f4dc5997c65329e06c`.
 To test another revision, use **Run workflow** and enter a branch, tag or commit
 from rapidcow/siteconf that contains the core package directories.
 The job needs only read access and uses no deployment credentials.
+
+## Bump the CI revision
+
+Run `./bump` to pin all platform workflows to the latest published siteconf
+`master`. To choose a particular revision, run `./bump FULL_COMMIT_SHA`.
+Review the diff, then commit and push it to start the CI runs.
+The script uses Python 3 and Git.
 
 ## Reading a failure
 
