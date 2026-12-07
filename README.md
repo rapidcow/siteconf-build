@@ -31,7 +31,7 @@ own distribution’s container on an Ubuntu runner. The BSD and Solaris jobs boo
 Click a platform’s badge to see its runs.
 
 Pushes, pull requests, and the weekly Monday run at 06:23 UTC test siteconf
-commit `5d8933aaedb7cf59a149a5f4dc5997c65329e06c`.
+commit `d37a1319a3178eee188c69e5cdb1f3dca8aea2b2`.
 To test another revision, use **Run workflow** and enter a branch, tag or commit
 from rapidcow/siteconf that contains the core package directories.
 The job needs only read access and uses no deployment credentials.
