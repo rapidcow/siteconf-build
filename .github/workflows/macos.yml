@@ -9,7 +9,7 @@ on:
     inputs:
       siteconf_ref:
         description: Branch, tag or commit in rapidcow/siteconf
-        default: d37a1319a3178eee188c69e5cdb1f3dca8aea2b2
+        default: 5a83ad32b58e66a779e8113461ed658896655c4c
         required: true
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rapidcow/siteconf
-          ref: ${{ inputs.siteconf_ref || 'd37a1319a3178eee188c69e5cdb1f3dca8aea2b2' }}
+          ref: ${{ inputs.siteconf_ref || '5a83ad32b58e66a779e8113461ed658896655c4c' }}
           path: upstream
           persist-credentials: false
       - name: Install macOS dependencies
