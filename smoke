@@ -24,6 +24,12 @@ if [ -f "$work/siteconf-ninja/Makefile.PL" ] && command -v "${NINJA:-ninja}" >/d
     set -- "$@" siteconf-ninja
 fi
 
+# Win32 exec can return control to Bash while the child is still running.
+# Let the shell wait for MakeMaker and make directly.
+perl "$work/env.pl" -s bourne > "$work/env.raw"
+tr -d '\r' < "$work/env.raw" > "$work/env.sh"
+. "$work/env.sh"
+
 for package
 do (
     echo "Testing $package"
@@ -32,7 +38,7 @@ do (
     if [ "$package" = siteconf-l10n ]; then
         set -- 'LINGUAS=en zh'
     fi
-    perl ../env.pl perl Makefile.PL "$@"
-    perl ../env.pl "${BUILD_MAKE:-make}" test
+    perl Makefile.PL "$@"
+    "${BUILD_MAKE:-make}" test
 )
 done
