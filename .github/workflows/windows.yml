@@ -1,0 +1,49 @@
+name: Windows
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      siteconf_ref:
+        description: Branch, tag or commit in rapidcow/siteconf
+        default: 3a97c8579a9416d2c296454537cab483d74ad3fa
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rapidcow/siteconf
+          ref: ${{ inputs.siteconf_ref || '3a97c8579a9416d2c296454537cab483d74ad3fa' }}
+          path: upstream
+          persist-credentials: false
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          distribution: strawberry
+      - name: Install Windows dependencies
+        run: |
+          choco install gettext ninja -y --no-progress
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          perl -V
+          cpanm -n File::Which Locale::Messages URI File::ShareDir File::ShareDir::Install Encode::Locale 'Template~3.103'
+      - name: Run package tests
+        shell: bash
+        run: |
+          perl -e 'die "Expected native Windows Perl" unless $^O eq "MSWin32";'
+          export BUILD_MAKE="$(perl -MConfig -e 'print $Config{make};')"
+          command -v "$BUILD_MAKE"
+          msgfmt --version
+          ninja --version
+          bash ./smoke upstream

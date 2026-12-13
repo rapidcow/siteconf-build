@@ -1,6 +1,7 @@
 # siteconf-build
 
 [![Ubuntu](https://github.com/rapidcow/siteconf-build/actions/workflows/ubuntu.yml/badge.svg?branch=master)](https://github.com/rapidcow/siteconf-build/actions/workflows/ubuntu.yml?query=branch%3Amaster)
+[![Windows](https://github.com/rapidcow/siteconf-build/actions/workflows/windows.yml/badge.svg?branch=master)](https://github.com/rapidcow/siteconf-build/actions/workflows/windows.yml?query=branch%3Amaster)
 [![macOS (Intel)](https://github.com/rapidcow/siteconf-build/actions/workflows/macos.yml/badge.svg?branch=master)](https://github.com/rapidcow/siteconf-build/actions/workflows/macos.yml?query=branch%3Amaster)
 [![Alpine](https://github.com/rapidcow/siteconf-build/actions/workflows/alpine.yml/badge.svg?branch=master)](https://github.com/rapidcow/siteconf-build/actions/workflows/alpine.yml?query=branch%3Amaster)
 [![Arch Linux](https://github.com/rapidcow/siteconf-build/actions/workflows/arch.yml/badge.svg?branch=master)](https://github.com/rapidcow/siteconf-build/actions/workflows/arch.yml?query=branch%3Amaster)
@@ -19,19 +20,20 @@ commit into a temporary directory and uses siteconf’s `env.pl` to load the
 packages built there. It exits on the first failure.
 
 You need Git, tar, make, Perl and gettext. Install Ninja to exercise the Ninja backend.
+Windows uses Strawberry Perl and sets `BUILD_MAKE` to the make program from Perl’s Config module.
 The workflows list the system and
 Perl dependencies for each platform. Once those are available, the test runs
 offline. [Build dependencies](.github/workflows/)
 
 ## Run on GitHub
 
-Separate workflows test these packages on Ubuntu 24.04, macOS 15 (Intel), Alpine
+Separate workflows test these packages on Ubuntu 24.04, Windows, macOS 15 (Intel), Alpine
 Linux 3.23, rolling Arch Linux, FreeBSD, NetBSD, and Solaris. Alpine and Arch each run inside their
 own distribution’s container on an Ubuntu runner. The BSD and Solaris jobs boot guest VMs and cache their installed dependencies.
 Click a platform’s badge to see its runs.
 
 Pushes, pull requests, and the weekly Monday run at 06:23 UTC test siteconf
-commit `5a83ad32b58e66a779e8113461ed658896655c4c`.
+commit `3a97c8579a9416d2c296454537cab483d74ad3fa`.
 To test another revision, use **Run workflow** and enter a branch, tag or commit
 from rapidcow/siteconf that contains the core package directories.
 The job needs only read access and uses no deployment credentials.

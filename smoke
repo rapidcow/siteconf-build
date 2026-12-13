@@ -32,7 +32,7 @@ do (
     if [ "$package" = siteconf-l10n ]; then
         set -- 'LINGUAS=en zh'
     fi
-    ../env.pl perl Makefile.PL "$@"
-    ../env.pl make test
+    perl ../env.pl perl Makefile.PL "$@"
+    perl ../env.pl "${BUILD_MAKE:-make}" test
 )
 done
