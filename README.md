@@ -10,7 +10,7 @@
 [![Solaris](https://github.com/rapidcow/siteconf-build/actions/workflows/solaris.yml/badge.svg?branch=master)](https://github.com/rapidcow/siteconf-build/actions/workflows/solaris.yml?query=branch%3Amaster)
 
 Run `make test` for the seven core siteconf packages and, when Ninja is available,
-the `siteconf-ninja` extension.
+the `siteconf-ninja` extension. Unix CI also runs the redo, doit and Task suites.
 
 ## Run locally
 
@@ -20,6 +20,9 @@ commit into a temporary directory and uses siteconf’s `env.pl` to load the
 packages built there. It exits on the first failure.
 
 You need Git, tar, make, Perl and gettext. Install Ninja to exercise the Ninja backend.
+To include the other backends locally, install apenwarr/redo, doit and Go Task,
+then run `BACKENDS="redo doit task" ./smoke`.
+
 Windows uses Strawberry Perl and sets `BUILD_MAKE` to the make program from Perl’s Config module.
 The workflows list the system and
 Perl dependencies for each platform. Once those are available, the test runs
@@ -30,6 +33,13 @@ offline. [Build dependencies](.github/workflows/)
 Separate workflows test these packages on Ubuntu 24.04, Windows, macOS 15 (Intel), Alpine
 Linux 3.23, rolling Arch Linux, FreeBSD, NetBSD, and Solaris. Alpine and Arch each run inside their
 own distribution’s container on an Ubuntu runner. The BSD and Solaris jobs boot guest VMs and cache their installed dependencies.
+The host downloads apenwarr/redo 0.42d and doit 0.37.0. Each Unix runner builds
+redo with its own Python. The host builds Task 3.55.0 for Linux and macOS.
+The BSD and Solaris jobs cross-compile Task 3.40.1 on Ubuntu because 3.55.0
+fails to compile for NetBSD and Solaris. Set the GitHub Actions repository
+variable `SKIP_VM_TASK` to `true` to skip the Task build and tests on all three
+VMs. The other suites still run.
+
 Click a platform’s badge to see its runs.
 
 Pushes, pull requests, and the weekly Monday run at 06:23 UTC test siteconf

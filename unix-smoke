@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+
+# The containers mount the checkout read-only. Build redo outside it.
+tools=$PWD/tools
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+python=${PYTHON:-python3}
+"$python" -c 'import sqlite3, sys; assert sys.version_info >= (3, 10)'
+ln -s "$("$python" -c 'import sys; print(sys.executable)')" "$tmp/python"
+export PATH="$tmp:$tmp/redo-redo-0.42d/bin:$PATH"
+tar -xf "$tools/redo.tar.gz" -C "$tmp"
+(cd "$tmp/redo-redo-0.42d" && ./do build)
+redo --version
+
+# pip's generated launcher points to the host Python.
+export PYTHONPATH="$tools/lib${PYTHONPATH:+:$PYTHONPATH}"
+cat > "$tmp/doit" <<'EOF'
+#!/bin/sh
+exec python -m doit "$@"
+EOF
+chmod +x "$tmp/doit"
+doit --version
+BACKENDS="redo doit"
+if [ -f "$tools/task" ]; then
+    export GO_TASK="$tools/task"
+    "$GO_TASK" --version
+    BACKENDS="$BACKENDS task"
+fi
+export BACKENDS
+./smoke "$@"

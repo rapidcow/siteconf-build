@@ -29,6 +29,11 @@ jobs:
           ref: ${{ inputs.siteconf_ref || '3a97c8579a9416d2c296454537cab483d74ad3fa' }}
           path: upstream
           persist-credentials: false
+      - name: Fetch redo and doit
+        run: sh prepare-python
+      - name: Build Task v3.40.1 for solaris
+        if: vars.SKIP_VM_TASK != 'true'
+        run: sh build-task solaris v3.40.1
       - name: Run package tests on Solaris
         uses: vmactions/solaris-vm@v1
         with:
@@ -39,7 +44,7 @@ jobs:
             set -eu
             export PATH="/usr/gnu/bin:/usr/sfw/bin:/usr/ccs/bin:$PATH"
             # IPS returns 4 when all requested packages are already installed.
-            pkg install developer/versioning/git developer/build/gnu-make developer/build/ninja \
+            pkg install runtime/python-311 developer/versioning/git developer/build/gnu-make developer/build/ninja \
               runtime/perl-538 text/gnu-gettext archiver/gnu-tar web/curl || [ "$?" -eq 4 ]
             curl -fsSL https://cpanmin.us/ -o /tmp/cpanm
             perl /tmp/cpanm --mirror https://cpan.metacpan.org --mirror-only File::Which Locale::Messages URI File::ShareDir File::ShareDir::Install Encode::Locale 'Template~3.103'
@@ -48,4 +53,4 @@ jobs:
             export PATH="/usr/gnu/bin:/usr/sfw/bin:/usr/ccs/bin:$PATH"
             git config --global --add safe.directory "$PWD/upstream"
             ninja --version
-            ./smoke upstream
+            PYTHON=python3.11 sh unix-smoke upstream

@@ -29,6 +29,10 @@ jobs:
           ref: ${{ inputs.siteconf_ref || '3a97c8579a9416d2c296454537cab483d74ad3fa' }}
           path: upstream
           persist-credentials: false
+      - name: Fetch redo and doit
+        run: sh prepare-python
+      - name: Build Task v3.55.0 for darwin
+        run: sh build-task darwin v3.55.0
       - name: Install macOS dependencies
         run: |
           brew install ninja perl cpanminus gettext
@@ -42,4 +46,4 @@ jobs:
       - name: Run package tests
         run: |
           ninja --version
-          ./smoke upstream
+          sh unix-smoke upstream

@@ -24,6 +24,13 @@ if [ -f "$work/siteconf-ninja/Makefile.PL" ] && command -v "${NINJA:-ninja}" >/d
     set -- "$@" siteconf-ninja
 fi
 
+for backend in ${BACKENDS-}
+do
+    if [ -f "$work/siteconf-$backend/Makefile.PL" ]; then
+        set -- "$@" "siteconf-$backend"
+    fi
+done
+
 # Win32 exec can return control to Bash while the child is still running.
 # Let the shell wait for MakeMaker and make directly.
 perl "$work/env.pl" -s bourne > "$work/env.raw"

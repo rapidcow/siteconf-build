@@ -29,12 +29,16 @@ jobs:
           ref: ${{ inputs.siteconf_ref || '3a97c8579a9416d2c296454537cab483d74ad3fa' }}
           path: upstream
           persist-credentials: false
+      - name: Fetch redo and doit
+        run: sh prepare-python
+      - name: Build Task v3.55.0 for linux
+        run: sh build-task linux v3.55.0
       - name: Run package tests on Arch Linux
         run: |
           docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -w /src archlinux:base sh -ec '
-            pacman -Syu --noconfirm --needed git base-devel ninja gettext perl-file-which perl-libintl-perl \
+            pacman -Syu --noconfirm --needed python which git base-devel ninja gettext perl-file-which perl-libintl-perl \
               perl-uri perl-file-sharedir perl-file-sharedir-install perl-encode-locale perl-template-toolkit
             git config --global --add safe.directory /src/upstream
             ninja --version
-            ./smoke upstream
+            sh unix-smoke upstream
           '

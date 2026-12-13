@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+# Go puts cross-compiled commands under GOOS_GOARCH in GOPATH/bin.
+export CGO_ENABLED=0 GOOS="$1" GOARCH=amd64
+unset GOBIN
+go install "github.com/go-task/task/v3/cmd/task@$2"
+bin=$(go env GOPATH)/bin
+if [ "$GOOS/$GOARCH" != "$(go env GOHOSTOS)/$(go env GOHOSTARCH)" ]; then
+    bin="$bin/${GOOS}_$GOARCH"
+fi
+cp "$bin/task" tools/task

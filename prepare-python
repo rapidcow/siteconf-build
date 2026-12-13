@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+# Fetch the pure Python code on the host. The guest supplies its interpreter.
+mkdir -p tools
+python3 -m pip install --target tools/lib --no-compile --only-binary=:all: doit==0.37.0
+curl -fsSL https://codeload.github.com/apenwarr/redo/tar.gz/refs/tags/redo-0.42d -o tools/redo.tar.gz
+echo '47056b429ff5f85f593dcba21bae7bc6a16208a56b189424eae3de5f2e79abc1  tools/redo.tar.gz' | shasum -a 256 -c -

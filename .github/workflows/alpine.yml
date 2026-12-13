@@ -29,13 +29,17 @@ jobs:
           ref: ${{ inputs.siteconf_ref || '3a97c8579a9416d2c296454537cab483d74ad3fa' }}
           path: upstream
           persist-credentials: false
+      - name: Fetch redo and doit
+        run: sh prepare-python
+      - name: Build Task v3.55.0 for linux
+        run: sh build-task linux v3.55.0
       - name: Run package tests on Alpine
         run: |
           docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -w /src alpine:3.23 sh -ec '
-            apk add --no-cache git build-base ninja-is-really-ninja perl-dev gettext gettext-dev curl perl-app-cpanminus
+            apk add --no-cache python3 git build-base ninja-is-really-ninja perl-dev gettext gettext-dev curl perl-app-cpanminus
             cpanm --mirror https://cpan.metacpan.org --mirror-only File::Which Locale::Messages URI \
               File::ShareDir File::ShareDir::Install Encode::Locale "Template~3.103"
             git config --global --add safe.directory /src/upstream
             ninja --version
-            ./smoke upstream
+            sh unix-smoke upstream
           '
