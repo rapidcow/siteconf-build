@@ -53,4 +53,5 @@ jobs:
             export PATH="/usr/gnu/bin:/usr/sfw/bin:/usr/ccs/bin:$PATH"
             git config --global --add safe.directory "$PWD/upstream"
             ninja --version
-            PYTHON=python3.11 sh unix-smoke upstream
+            # Generated .do files use their shebang even when redo selects zsh.
+            REDO_SH=/usr/bin/bash PYTHON=python3.11 sh unix-smoke upstream
