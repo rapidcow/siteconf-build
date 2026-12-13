@@ -1,0 +1,103 @@
+Run perl -e 'print "Git Bash default: $^X ($^O)\n";'
+  perl -e 'print "Git Bash default: $^X ($^O)\n";'
+  perl_bin=$(cygpath -u "$STRAWBERRY_BIN")
+  export PATH="$perl_bin:$PATH"
+  perl -e 'print "Testing with $^X ($^O)\n"; die "Expected native Windows Perl" unless $^O eq "MSWin32";'
+  export BUILD_MAKE="$(perl -MConfig -e 'print $Config{make};')"
+  command -v "$BUILD_MAKE"
+  if command -v msgfmt; then
+    msgfmt --version
+  fi
+  perl -MFile::Which -e 'print "Catalog compiler: ", (File::Which::which("msgfmt") || "Locale::Msgfmt"), "\n";'
+  ninja --version
+  bash ./smoke upstream
+  shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+  env:
+    PATH: C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\site\bin;C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin;C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\c\bin;C:\Program Files\MongoDB\Server\7.0\bin;C:\vcpkg;C:\tools\zstd;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.11\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\WSL\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Progcrosoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+    OPENSSL_PREFIX: C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\c
+    PERL5LIB: D:\a\siteconf-build\siteconf-build\local\lib\perl5;D:\a\siteconf-build\siteconf-build\local\lib\perl5\MSWin32-x64-multi-thread;D:\a\_actions\shogo82148\actions-setup-perl\v1\lib;
+    STRAWBERRY_BIN: C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin
+Git Bash default: perl (cygwin)
+Testing with C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe (MSWin32)
+/c/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/c/bin/gmake
+/c/Program Files/gettext-iconv/bin/msgfmt
+msgfmt.exe (GNU gettext-tools) 1.0
+Copyright (C) 1995-2026 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Written by Ulrich Drepper, Bruno Haible, and \msgfmt.EXE
+1.12.0
+Testing siteconf 3a97c8579a9416d2c296454537cab483d74ad3fa
+Testing codesets
+Testing textdomain
+gmake: *** No rule to make target 'test'.  Stop.
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for I18N::CodeSets
+Writing MYMETA.yml and MYMETA.json
+Testing gengenlib
+gmake: *** No rule to make target 'test'.  Stop.
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for L10N::TextDomain
+Writing MYMETA.yml and MYMETA.json
+Testing genlib
+gmake: *** No rule to make target 'test'.  Stop.
+Warning: prerequisite RdKw::I18N::CodeSets 0 not found.
+Warning: prerequisite RdKw::L10N::TextDomain 0 not found.
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::GenGenLib
+Writing MYMETA.yml and MYMETA.json
+Testing template-provider
+gmake: *** No rule to make target 'test'.  Stop.
+Warning: prerequisite RdKw::I18N::CodeSets 0 not found.
+Warning: prerequisite RdKw::L10N::TextDomain 0 not found.
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::GenLib
+Writing MYMETA.yml and MYMETA.json
+Testing siteconf-l10n
+gmake: *** No rule to make target 'test'.  Stop.
+Warning: prerequisite RdKw::I18N::CodeSets 0 not found.
+Warning: prerequisite RdKw::WwW::GenGenLib 0.0100 not found.
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::GenGenLib::Template::Provider
+Writing MYMETA.yml and MYMETA.json
+Testing siteconf
+gmake: *** No rule to make target 'test'.  Stop.
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::SiteConf::L10N
+Writing MYMETA.yml and MYMETA.json
+Testing siteconf-ninja
+gmake: *** No rule to make target 'test'.  Stop.
+Warning: prerequisite RdKw::I18N::CodeSets 0 not found.
+Warninrequisite RdKw::WwW::GenGenLib 0.0100 not found.
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::SiteConf
+Writing MYMETA.yml and MYMETA.json
+gmake: *** No rule to make target 'test'.  Stop.
+rm: cannot remove '/tmp/tmp.q1XQKvAy56/siteconf-ninja': Device or resource busy
+Error: Problem opening MANIFEST: No such file or directory at C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/lib/ExtUtils/Manifest.pm line 342.
+Warning: prerequisite RdKw::I18N::CodeSets 0 not found.
+Warning: prerequisite RdKw::L10N::TextDomain 0 not found.
+Warning: prerequisite RdKw::WwW::SiteConf::Builder 0.03_00 not found.
+Error: Could not open 'lib/RdKw/WwW/SiteConf/Builder/Ninja.pm': No such file or directory at C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/lib/ExtUtils/MM_Unix.pm line 3025.
+Checking if your kit is complete...
+Looks good
+Cleanup failed; remaining paths in /tmp/tmp.q1XQKvAy56:
+/tmp/tmp.q1XQKvAy56
+/tmp/tmp.q1XQKvAy56/siteconf-ninja
+Error: Process completed with exit code 1.
+0s
