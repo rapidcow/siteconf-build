@@ -31,6 +31,10 @@ jobs:
           persist-credentials: false
       - name: Fetch redo and doit
         run: sh prepare-python
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.x'
+          cache: false
       - name: Build Task v3.55.0 for darwin
         run: sh build-task darwin v3.55.0
       - name: Install macOS dependencies
