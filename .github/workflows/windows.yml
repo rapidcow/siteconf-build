@@ -36,12 +36,17 @@ jobs:
         run: |
           choco install gettext ninja -y --no-progress
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $perlBin = Split-Path -Parent (Get-Command perl.exe).Path
+          "STRAWBERRY_BIN=$perlBin" >> $env:GITHUB_ENV
           perl -V
           cpanm -n File::Which Locale::Messages URI File::ShareDir File::ShareDir::Install Encode::Locale 'Template~3.103'
       - name: Run package tests
         shell: bash
         run: |
-          perl -e 'die "Expected native Windows Perl" unless $^O eq "MSWin32";'
+          perl -e 'print "Git Bash default: $^X ($^O)\n";'
+          perl_bin=$(cygpath -u "$STRAWBERRY_BIN")
+          export PATH="$perl_bin:$PATH"
+          perl -e 'print "Testing with $^X ($^O)\n"; die "Expected native Windows Perl" unless $^O eq "MSWin32";'
           export BUILD_MAKE="$(perl -MConfig -e 'print $Config{make};')"
           command -v "$BUILD_MAKE"
           msgfmt --version
