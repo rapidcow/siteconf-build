@@ -34,8 +34,20 @@ jobs:
           distribution: strawberry
       - name: Install Windows dependencies
         run: |
-          choco install ninja -y --no-progress
+          choco install gettext ninja -y --no-progress
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $roots = @($env:ProgramFiles, ${env:ProgramFiles(x86)})
+          $found = Get-ChildItem -Path $roots -Filter msgfmt.exe -File -Recurse -ErrorAction SilentlyContinue
+          foreach ($file in $found) {
+            Write-Host "Found $($file.FullName)"
+          }
+          $gettext = $found | Where-Object { $_.FullName -match 'gettext' } | Select-Object -First 1
+          if ($gettext) {
+            Write-Host "Adding $($gettext.DirectoryName) to PATH"
+            $gettext.DirectoryName >> $env:GITHUB_PATH
+          } else {
+            Write-Host "No msgfmt.exe under a gettext directory in Program Files"
+          }
           $perlBin = Split-Path -Parent (Get-Command perl.exe).Path
           "STRAWBERRY_BIN=$perlBin" >> $env:GITHUB_ENV
           perl -V
@@ -49,5 +61,9 @@ jobs:
           perl -e 'print "Testing with $^X ($^O)\n"; die "Expected native Windows Perl" unless $^O eq "MSWin32";'
           export BUILD_MAKE="$(perl -MConfig -e 'print $Config{make};')"
           command -v "$BUILD_MAKE"
+          if command -v msgfmt; then
+            msgfmt --version
+          fi
+          perl -MFile::Which -e 'print "Catalog compiler: ", (File::Which::which("msgfmt") || "Locale::Msgfmt"), "\n";'
           ninja --version
           bash ./smoke upstream
