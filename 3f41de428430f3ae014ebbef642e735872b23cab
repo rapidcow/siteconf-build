@@ -1,1 +1,43 @@
 CC https://github.com/rapidcow/siteconf-build/actions/runs/49087405764/job/150996004553
+
+  Testing siteconf-doit
+  Checking if your kit is complete...
+  Looks good
+  Generating a Unix-style Makefile
+  Writing Makefile for WwW::SiteConf::Builder::Doit
+  Writing MYMETA.yml and MYMETA.json
+  cp lib/RdKw/WwW/SiteConf/Builder/Doit.pm blib/lib/RdKw/WwW/SiteConf/Builder/Doit.pm
+  PERL_DL_NONLAZY=1 "/usr/pkg/bin/perl" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib/lib', 'blib/arch')" t/*.t
+  # Testing RdKw::WwW::SiteConf::Builder::Doit 0.03_00, Perl 5.044000, /usr/pkg/bin/perl
+  # doit ($PY_DOIT): /tmp/mktemp.RMzVIneV/doit (0.37.0)
+  t/00-load.t ... ok
+  t/doit.t ...... ok
+  t/e2e-doit.t .. ok
+  cd: Unknown option -L
+
+  #   Failed test 'run cd -L through symlink'
+  #   at t/modes.t line 103.
+  #          got: '256'
+  #     expected: '0'
+
+  #   Failed test 'cd -L reached expected parent'
+  #   at t/modes.t line 104.
+  # Looks like you failed 2 tests of 33.
+  t/modes.t .....
+  Dubious, test returned 2 (wstat 512, 0x200)
+  Failed 2/33 subtests
+
+  Test Summary Report
+  -------------------
+  t/modes.t   (Wstat: 512 (exited 2) Tests: 33 Failed: 2)
+    Failed tests:  27-28
+    Non-zero exit status: 2
+  Files=4, Tests=64,  3 wallclock secs ( 0.02 usr  0.00 sys +  2.37 cusr  0.45 csys =  2.84 CPU)
+  Failed 1/4 test programs. 2/64 subtests failed.
+  Result: FAIL
+  *** Error code 2
+
+  Stop.
+  make: stopped making "test" in /tmp/mktemp.85Bk4ZgP/siteconf-doit
+Error: ssh exited with code 1
+0s
