@@ -10,13 +10,13 @@ Run vmactions/netbsd-vm@v1
   export PATH="/usr/pkg/bin:$PATH"
   /usr/sbin/pkg_add -u python311 py311-sqlite3 git-base ninja-build gettext-tools curl p5-App-cpanminus
   cpanm --mirror https://cpan.metacpan.org --mirror-only File::Which Locale::Messages URI File::ShareDir File::ShareDir::Install Encode::Locale 'Template~3.103'
-
+  
     run: set -eu
   export PATH="/usr/pkg/bin:$PATH"
   git config --global --add safe.directory "$PWD/upstream"
   ninja --version
   PYTHON=python3.11 sh unix-smoke upstream
-
+  
     osname: netbsd
     mem: 6144
     disable-cache: false
@@ -36,14 +36,15 @@ Installing dependencies
   /usr/bin/tar -xf /home/runner/work/_temp/11344760-9b1d-4312-aacb-bc9f6948aa1b/cache.tzst -P -C /home/runner/work/siteconf-build/siteconf-build --use-compress-program unzstd
   Cache restored successfully
   Restored apt packages from cache: apt-pkgs-linux-x64-ubuntu26-20261129.15.1-39e60be92fd52804cabcb07c17c01ac3
-  /usr/bin/sudo apt-get install -y -q -o Acquire::Retries=3 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -o Dpkg::Options::=--force-unsafe-io -o Acquire::Languages=none --no-install-recommends qemu-utils qemu-system-x86 ovmf
+  /usr/bin/sudo apt-get install -y -q -o Acquire::Retries=3 -o Dpkg::Options::=--for=--force-unsafe-io -o Acquire::Languages=none --no-install-recommends qemu-utils qemu-system-x86 ovmf
   Reading package lists...
   Building dependency tree...
   Reading state information...
   Solving dependencies...
   The following additional packages will be installed:
     ipxe-qemu libbrlapi0.8 libcacard0 libdaxctl1 libfdt1 libndctl6 libpcsclite1
-    libpmem1 librdmacm1t64 libusbsystem-common qemu-system-data seabios
+    libpmem1 librdmacm1t64 libusbredirparser1t64 ovmf-amdsev ovmf-generic
+    ovmf-inteltdx qemu-system-common qemu-system-data seabios
     ubuntu-helper-virt-hwe ubuntu-virt
   Suggested packages:
     pcscd samba vde2
@@ -59,7 +60,7 @@ Installing dependencies
   Need to get 0 B/26.3 MB of archives.
   After this operation, 135 MB of additional disk space will be used.
   Selecting previously unselected package ipxe-qemu.
-  (Reading database ...
+  (Reading database ... 
   (Reading database ... 5%
   (Reading database ... 10%
   (Reading database ... 15%
@@ -80,14 +81,14 @@ Installing dependencies
   (Reading database ... 90%
   (Reading database ... 95%
   (Reading database ... 100%
-  (Reading database ... 214387 files and directories currently installed.)
-  Preparing to unpack .../00-ipxe-qemu_1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2_all.deb ...
+  (Reading database ... 214387 files and dxe-qemu_1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2_all.deb ...
   Unpacking ipxe-qemu (1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2) ...
   Selecting previously unselected package libbrlapi0.8:amd64.
   Preparing to unpack .../01-libbrlapi0.8_6.7-1ubuntu6_amd64v3.deb ...
   Unpacking libbrlapi0.8:amd64 (6.7-1ubuntu6) ...
   Selecting previously unselected package libpcsclite1:amd64.
-  P Unpacking libpcsclite1:amd64 (2.4.1-1) ...
+  Preparing to unpack .../02-libpcsclite1_2.4.1-1_amd64v3.deb ...
+  Unpacking libpcsclite1:amd64 (2.4.1-1) ...
   Selecting previously unselected package libcacard0:amd64.
   Preparing to unpack .../03-libcacard0_1%3a2.8.1-2_amd64v3.deb ...
   Unpacking libcacard0:amd64 (1:2.8.1-2) ...
@@ -110,15 +111,15 @@ Installing dependencies
   Preparing to unpack .../09-ubuntu-helper-virt-hwe_1%3a10.2.1+ds-1ubuntu4.4_all.deb ...
   Unpacking ubuntu-helper-virt-hwe (1:10.2.1+ds-1ubuntu4.4) ...
   Selecting previously unselected package ubuntu-virt.
-  Preparing to unpack .../10-ubuntu-virt_1%3a10.2.1+ds-1ubuntu3.3_amd64v3.deb ...
-  Unpacking ubuntu-virt (1:10.2.1+ds-1ubuntu3.3) ...
+  Preparing to unpack .../10-ubuntu-virt_1%3a10.2.1+ds-1ubuntu3.3) ...
   Selecting previously unselected package ovmf-amdsev.
   Preparing to unpack .../11-ovmf-amdsev_2025.11-3ubuntu7.4_all.deb ...
   Unpacking ovmf-amdsev (2025.11-3ubuntu7.4) ...
   Selecting previously unselected package ovmf-generic.
   Preparing to unpack .../12-ovmf-generic_2025.11-3ubuntu7.4_all.deb ...
   Unpacking ovmf-generic (2025.11-3ubuntu7.4) ...
-  Selectinpack .../13-ovmf-inteltdx_2025.11-3ubuntu7.4_all.deb ...
+  Selecting previously unselected package ovmf-inteltdx.
+  Preparing to unpack .../13-ovmf-inteltdx_2025.11-3ubuntu7.4_all.deb ...
   Unpacking ovmf-inteltdx (2025.11-3ubuntu7.4) ...
   Selecting previously unselected package qemu-system-common.
   Preparing to unpack .../14-qemu-system-common_1%3a10.2.1+ds-1ubuntu3.3_amd64v3.deb ...
@@ -142,15 +143,15 @@ Installing dependencies
   Preparing to unpack .../20-ovmf_2025.11-3ubuntu7.4_all.deb ...
   Unpacking ovmf (2025.11-3ubuntu7.4) ...
   Setting up ubuntu-helper-virt-hwe (1:10.2.1+ds-1ubuntu4.4) ...
-  Setting up libfdt1:amd64 (1.7.2-2ubuntu1) ...
-  Setting up libpcsclite1:amd64 (2.4.1-1) ...
+  Setting upd64 (2.4.1-1) ...
   Setting up libdaxctl1:amd64 (81-1ubuntu1) ...
   Setting up libusbredirparser1t64:amd64 (0.15.0-1build1) ...
   Setting up ipxe-qemu (1.21.1+git-20250829.969ce2c55+dfsg-3ubuntu2) ...
   Setting up libndctl6:amd64 (81-1ubuntu1) ...
   Setting up librdmacm1t64:amd64 (61.0-2ubuntu3) ...
   Setting up libbrlapi0.8:amd64 (6.7-1ubuntu6) ...
-  Setting up libpmem1:amd64 (1.1u3.3) ...
+  Setting up libpmem1:amd64 (1.13.1-1.1ubuntu4) ...
+  Setting up ubuntu-virt (1:10.2.1+ds-1ubuntu3.3) ...
   Setting up ovmf-inteltdx (2025.11-3ubuntu7.4) ...
   Setting up libcacard0:amd64 (1:2.8.1-2) ...
   Setting up ovmf-amdsev (2025.11-3ubuntu7.4) ...
@@ -160,7 +161,7 @@ Installing dependencies
   Setting up ovmf-generic (2025.11-3ubuntu7.4) ...
   Setting up qemu-system-common (1:10.2.1+ds-1ubuntu3.3) ...
   Created symlink '/etc/systemd/system/multi-user.target.wants/qemu-kvm.service' → '/usr/lib/systemd/system/qemu-kvm.service'.
-
+  
   Setting up qemu-system-x86 (1:10.2.1+ds-1ubuntu3.3) ...
   Setting up ovmf (2025.11-3ubuntu7.4) ...
   Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
@@ -176,10 +177,11 @@ Cache
 Permissions
   Setting permissions for /home/runner...
 Starting VM with anyvm.org
-  /usr/bin/python3 /home/runner/work/_actions/vmactions/netbsd-vm/v1/anyvm.py --os netbsd --release 11.1 --data-dir /home/runner/work/_actions/vmactions/netbsd-vm/v1/output --cache-dir /home/runner/work/_actions/_vmcache/netbsd-11.1-2.2.9-amd64-v3 --builder 2.2.9 --mem 6144 -d --ssh-name netbsd --vnc off
+  /usr/bin/python3 /home/runner/work/_actions/vmactions/netbsd-vm/v1/anyvm.py --os netbsd --release 11.1 --data-dir /home/runner/work/_actions/vmac/_vmcache/netbsd-11.1-2.2.9-amd64-v3 --builder 2.2.9 --mem 6144 -d --ssh-name netbsd --vnc off
   [2026-12-13 07:58:41.291] Using release: 11.1
   [2026-12-13 07:58:41.292] Downloading https://github.com/anyvm-org/netbsd-builder/releases/download/v2.2.9/netbsd-11.1.qcow2.zst
-  [2026-12-13 07:58:43.540] Extracting /home/runner/work/_actions/vmactions/netbsd-vm/v1/output/netbsd/v2.2.9/bsd-vm/v1/output/netbsd/v2.2.9/netbsd-11.1.qcow2.zst: 1541865472 bytes
+  [2026-12-13 07:58:43.540] Extracting /home/runner/work/_actions/vmactions/netbsd-vm/v1/output/netbsd/v2.2.9/netbsd-11.1.qcow2.zst
+  /home/runner/work/_actions/vmactions/netbsd-vm/v1/output/netbsd/v2.2.9/netbsd-11.1.qcow2.zst: 1541865472 bytes 
   [2026-12-13 07:58:44.843] Caching extracted image: /home/runner/work/_actions/_vmcache/netbsd-11.1-2.2.9-amd64-v3/netbsd/v2.2.9/netbsd-11.1.qcow2
   [2026-12-13 07:58:49.079] Downloading https://github.com/anyvm-org/netbsd-builder/releases/download/v2.2.9/netbsd-11.1-host.id_rsa
   [2026-12-13 07:58:49.611] Downloading https://github.com/anyvm-org/netbsd-builder/releases/download/v2.2.9/netbsd-11.1-id_rsa.pub
@@ -192,6 +194,149 @@ Starting VM with anyvm.org
   [2026-12-13 07:59:20.027] Or just:  ssh 10022
   [2026-12-13 07:59:20.027] Or just:  ssh netbsd
   [2026-12-13 07:59:20.027] ======================================
+Save Cache (Background)
+SSH Config
+Running onStarted hook: /home/runner/work/_actions/vmactions/netbsd-vm/v1/hooks/onStarted.sh
+  Exec SSH: #!/bin/sh
+  # Point pkg_add at live package mirrors for the running release.
+  #
+  # Two problems with the image's default /etc/pkgpreferred hosts miss a
+  #     package, pkg_add silently installs one built for NetBSD 9.0
+  #     (linked against libraries this release does not ship);
+  #   - cdn.NetBSD.org and ftp.NetBSD.org are the same infrastructure
+  #     behind a CDN, and they have been down together (2026-08-30).
+  #
+  # Probe every mirror and write ONLY the ones that answer, in order.
+  # Dead entries must not be kept as fallbacks: pkg_add walks the whole
+  # PKG_PATH list for every package it installs, and each dead https
+  # host costs minutes of TLS timeouts per package -- a 20-minute
+  # prepare step died exactly that way.  Never fail the VM start: if
+  # nothing answers, leave the file alone.
+  #
+  # ASK EACH MIRROR FOR THE NEWEST QUARTERLY IT ACTUALLY HAS, rather than
+  # using the rolling <release>/ alias.  Those aliases are unreliable, and
+  # on riscv64 they are what broke this action (netbsd-vm run 33459640344,
+  # 12 red legs).  Measured 2026-09-01 for riscv64/11.0:
+  #
+  #   mirror              <rel>/     <rel>_2026Q2/
+  #   cdn.NetBSD.org      302        200
+  #   ftp.NetBSD.org      302        200
+  #   ftp.fr.NetBSD.org   404        200
+  #   ftp.jaist.ac.jp     403        200
+  #   ftp.allbsd.org      200        404   <- only survivor, a 2025 tree
+  #
+  # So every good mirror failed the probe and PKG_PATH ended up holding
+  # only allbsd's stale set: rsync 3.4.1 where the image ships 3.4.4 (so
+  # `pkg_add rsync` refused with "A different version ... is already
+  # installed"), and a dependency set that could not satisfy curl
+  # ("no pkg found for 'libidn2>=2.3.3nb1'"), which failed the prepare
+  # step and with it the job.  The real 2026Q2 tree has 21562 packages
+  # including the matching rsync; the alias tree had 13264.  x86_64 was
+  # unaffected only because its alias still answers 200 there.
+  #
+  # netbsd-builder learned the same lesson in 2026-08 and its
+  # hooks/vm_postBuild.sh alrech directories exist, aliases do.  The alias is kept
+  # only as a per-mirror fallback, so a mirror that publishes just the
+  # alias (allbsd) still contributes instead of being dropped.
+  #
+  # LAST RESORT, for a mirror that lists NEITHER a quarterly NOR an alias
+  # for this release: the newest quarterly of the release's own branch
+  # ("<major>.0_YYYYQn").  Quarterlies are built only for a branch's .0
+  # release (9.0_*, 10.0_*, 11.0_*; there is no 9.4_* or 10.1_*), and the
+  # minor releases' aliases point into those trees: on ftp.fr.NetBSD.org
+  # and ftp.jaist.ac.jp, 9.4/ carries the same package set as 9.0_2026Q2,
+  # and pkg_add on a 9.4 guest warns that curl "was built for a platform:
+  # NetBSD/x86_64 9.0 (pkg) vs. NetBSD/x86_64 9.4 (this host)".  9.5
+  # needs this: no mirror lists a 9.5/ alias or any 9.5_* quarterly
+  # (checked 2026-09-26), so this hook wrote nothing and 9.5 ran on the
+  # image's baked PKG_PATH, whose only live entry was ftp.NetBSD.org's
+  # 9.0_2026Q1 (9.5 green in netbsd-vm run 35168524225, 2026-09-17).
+  # Then cdn/ftp.NetBSD.org dropped every 9.x package directory -- gone
+  # by 2026-09-25, moved to archive.NetBSD.org -- and all 18 9.5 legs of
+  # run 36190078117 died in prepare with "no pkg found for 'curl',
+  # sorry."  fr and jaist still carry 9.0_2026Q2 (about 26.9k packages
+  # on x86_64, 21.3k on aarch64, curl and rsync included).
+  # archive.NetBSD.org is no fallback: its listings answer, but package
+  # downloads answer HTTP 402 with a bot-check form (tested with curl).
+  # Own branch only -- another major's packages link libraries this
+  # release does not ship (the 9.0 fallback problem at the top).
+  #
+  # A LISTED alias that does not answer still drops the mirror, as it
+  # always did.  That mirror is having a bad moment, and its branch
+  # quarterly would put it back into PKG_PATH, where pkg_add queries
+  # every entry for every package: in rg, was still asked for curl and each of its
+  # dependencies, and its two "Bad Gateway" answers took about a minute
+  # each.  Checked 2026-09-26 across every release/arch this action
+  # tests: only 9.5 (x86_64 and aarch64) reaches the branch fallback.
+  
+  arch=$(uname -p)
+  rel=$(uname -r)
+  major=${rel%%.*}
+  
+  candidates="https://cdn.NetBSD.org https://ftp.NetBSD.org http://ftp.fr.NetBSD.org http://ftp.jaist.ac.jp https://ftp.allbsd.org"
+  
+  # Newest "<prefix>_YYYYQn" directory in the listing $1, else empty.
+  newest_quarterly() {
+    printf '%s\n' "$1" \
+      | grep -oE "${2}_[0-9][0-9][0-9][0-9]Q[0-9]" \
+      | sort \
+      | tail -n 1
+  }
+  
+  # True when the listing $1 has an entry for the directory $2.
+  listed() {
+    printf '%s\n' "$1" | grep -qE "[\">=]${2}/"
+  }
+  
+  # base ftp(1) speaks plain http/https on every release this action runs.
+  answers() {
+    ftp -o /dev/null -q 15 "$1/" >/dev/null 2>&1
+  }
+  
+  pkgpath=""
+  used=""
+  for base in $candidates; do
+    root="$base/pub/pkgsrc/packages/NetBSD/$arch"
+    # "|| true": index.js runs this file under "set -eu", where a failed
+    # command substitution in an assignment would end the whole hook.
+    listing=$(ftp -o - -q 20 "$root/" 2>/dev/null || true)
+    dir=$(newest_quarterly "$listing" "$rel")
+    if [ -n "$dir" ]; then
+      answers "$root/$dir" || continue
+    elif answers "$root/$rel"; then
+      dir="$rel"                         # no quarterly listed; the alias answers
+    elif ! listed "$listing" "$rel"; then
+      dir=$(newest_quarterly "$listing" "$major\.0")   # no alias at all (9.5)
+      [ -n "$dir" ] && answers "$root/$dir" || continue
+    else
+      continue                           # a listed alias that did not answer
+    fi
+    if [ -z "$pkgpath" ]; then
+      pkgpath="$root/$dir/All"
+    else
+      pkgpath="$pkgpath;$root/$dir/All"
+    fi
+    used="$used $base($dir)"
+  done
+  
+  if [ -z "$pkgpaed; keeping the default /etc/pkg_install.conf" >&2
+    exit 0
+  fi
+  
+  echo "PKG_PATH=$pkgpath" > /etc/pkg_install.conf
+  echo "onStarted: live package mirrors:$used (release $rel, $arch)"
+  exit 0
+  
+  /usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/siteconf-build/siteconf-build --files-from manifest.txt --use-compress-program zstdmt
+Syncing source code to VM
+  Installing rsync in VM...
+  Exec SSH: /usr/sbin/pkg_add rsync
+  Warning: Permanently added '[127.0.0.1]:10022' (ED25519) to the list of known hosts.
+  Sent 0 of 384749818 (0.0%), 0.0 MBs/sec
+  Sent 250532090 of 384749818 (65.1%), 119.4 MBs/sec
+  Sent 384749818 of 384749818 (100.0%), 161.9 MBs/sec
+  Cache saved: netbsd-11.1-2.2.9-amd64-v3
+  pkg_add: A different version of rsync-3.5.2nb1 is already installed: rsync-3.5.0
   pkg_add: 1 package addition failed
   Exec SSH: rm -rf /home/runner/work
   Warning: Permanently added '[127.0.0.1]:10022' (ED25519) to the list of known hosts.
@@ -201,13 +346,14 @@ Starting VM with anyvm.org
   /usr/bin/rsync -artopg --rsync-path=sh -c 'PATH=$PATH:/usr/local/bin:/usr/local/sbin:/usr/pkg/bin:/usr/pkg/sbin:/opt/local/bin:/opt/local/sbin exec rsync "$@"' rsync --exclude _actions --exclude _PipelineMapping --exclude cache.tzst -e ssh /home/runner/work/ netbsd:/home/runner/work/
   Warning: Permanently added '[127.0.0.1]:10022' (ED25519) to the list of known hosts.
 Creating workdir symlink
-  Exec SSH: [ng: Permanently added '[127.0.0.1]:10022' (ED25519) to the list of known hosts.
+  Exec SSH: [ -L "$HOME/work" ] || ln -s /home/runner/work $HOME/work
+  Warning: Permanently added '[127.0.0.1]:10022' (ED25519) to the list of known hosts.
 Run 'prepare' in VM
   Exec SSH: cd "$GITHUB_WORKSPACE"
   set -eu
   export PATH="/usr/pkg/bin:$PATH"
   /usr/sbin/pkg_add -u python311 py311-sqlite3 git-base ninja-build gettext-tools curl p5-App-cpanminus
-  cpanm --mirror https://cpan.metacpan.org --mirror-only File::Which Locale::Messages URI File::ShareDir File::ShareDir::Install Encode::Locale 'Template~3.103'
+  cpanm --mirror https://cpan.m:ShareDir File::ShareDir::Install Encode::Locale 'Template~3.103'
   Warning: Permanently added '[127.0.0.1]:10022' (ED25519) to the list of known hosts.
   pkg_add: no pkg found for 'py311-sqlite3', sorry.
   xmlcatmgr-2.2nb1: copying /usr/pkg/share/examples/xmlcatmgr/catalog.etc.sgml to /usr/pkg/etc/sgml/catalog
@@ -219,9 +365,10 @@ Run 'prepare' in VM
   git-base-2.55.0nb1: copying /usr/pkg/share/examples/git/templates/hooks/commit-msg.sample to /usr/pkg/share/git-core/templates/hooks/commit-msg.sample
   git-base-2.55.0nb1: copying /usr/pkg/share/examples/git/templates/hooks/post-update.sample to /usr/pkg/share/git-core/templates/hooks/post-update.sample
   git-base-2.55.0nb1: copying /usr/pkg/share/examples/git/templates/hooks/pre-applypatch.sample to /usr/pkg/share/git-core/templates/hooks/pre-applypatch.sample
-  git-base-2.55.0nb1: copying /usr/pkg/share/examples/git/templates/hooks/pre-commit.sample to /usr/pkg/share/git-core/templates/hooks/pre-cos/git/templates/hooks/pre-rebase.sample to /usr/pkg/share/git-core/templates/hooks/pre-rebase.sample
+  git-base-2.55.0nb1: copying /usr/pkg/share/examples/git/templates/hooks/pre-commit.sample to /usr/pkg/share/git-core/templates/hooks/pre-commit.sample
+  git-base-2.55.0nb1: copying /usr/pkg/share/examples/git/templates/hooks/pre-rebase.sample to /usr/pkg/share/git-core/templates/hooks/pre-rebase.sample
   git-base-2.55.0nb1: copying /usr/pkg/share/examples/git/templates/hooks/prepare-commit-msg.sample to /usr/pkg/share/git-core/templates/hooks/prepare-commit-msg.sample
-  git-base-2.55.0nb1: copying /usr/pkg/share/examples/git/templates/hooks/update.sample to /usr/pkg/share/git-core/templates/hooks/update.sample
+  git-base-2.55.0nb1: copying /usr/pkg/share/-core/templates/hooks/update.sample
   git-base-2.55.0nb1: copying /usr/pkg/share/examples/git/templates/info/exclude to /usr/pkg/share/git-core/templates/info/exclude
   pkg_add: package `curl-8.23.0' was already installed as dependency, now marked as installed manually
   pkg_add: 1 package addition failed
