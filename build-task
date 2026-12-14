@@ -9,4 +9,6 @@ bin=$(go env GOPATH)/bin
 if [ "$GOOS/$GOARCH" != "$(go env GOHOSTOS)/$(go env GOHOSTARCH)" ]; then
     bin="$bin/${GOOS}_$GOARCH"
 fi
-cp "$bin/task" tools/task
+exe=$(go env GOEXE)
+mkdir -p tools
+cp "$bin/task$exe" "tools/task$exe"

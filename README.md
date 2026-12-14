@@ -17,13 +17,16 @@ the `siteconf-ninja` extension. Unix CI also runs the redo, doit and Task suites
 Run `./smoke` to test the committed HEAD of `../siteconf`, or pass the path
 to another clone with `./smoke /path/to/siteconf`. The script extracts that
 commit into a temporary directory and uses siteconf’s `env.pl` to load the
-packages built there. It exits on the first failure.
+packages built there. It exits on the first failure. With `KEEP_GOING=1`,
+it tests every package, lists the ones that failed, and then exits with an error.
 
 You need Git, tar, make, Perl and gettext. Install Ninja to exercise the Ninja backend.
 To include the other backends locally, install apenwarr/redo, doit and Go Task,
 then run `BACKENDS="redo doit task" ./smoke`.
 
 Windows uses Strawberry Perl and sets `BUILD_MAKE` to the make program from Perl’s Config module.
+It builds Task 3.55.0, installs doit 0.37.0 with pip, and runs the doit and
+Task suites with `KEEP_GOING=1`. It does not run redo, which needs a POSIX system.
 The workflows list the system and
 Perl dependencies for each platform. Once those are available, the test runs
 offline. [Build dependencies](.github/workflows/)
@@ -43,7 +46,7 @@ VMs. The other suites still run.
 Click a platform’s badge to see its runs.
 
 Pushes, pull requests, and the weekly Monday run at 06:23 UTC test siteconf
-commit `50b8b97f417b36f0d6cf332a9e3f8231a9bacc97`.
+commit `2f17ee4bc1107dd138ce2c06c1f28890890b9f87`.
 To test another revision, use **Run workflow** and enter a branch, tag or commit
 from rapidcow/siteconf that contains the core package directories.
 The job needs only read access and uses no deployment credentials.

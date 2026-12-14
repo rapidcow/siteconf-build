@@ -37,15 +37,29 @@ perl "$work/env.pl" -s bourne > "$work/env.raw"
 tr -d '\r' < "$work/env.raw" > "$work/env.sh"
 . "$work/env.sh"
 
+# With KEEP_GOING set, a package that fails does not stop the others,
+# and the script fails at the end.
+failed=
 for package
-do (
+do
     echo "Testing $package"
-    cd "$work/$package"
-    set --
+    linguas=
     if [ "$package" = siteconf-l10n ]; then
-        set -- 'LINGUAS=en zh'
+        linguas='LINGUAS=en zh'
     fi
-    perl Makefile.PL "$@"
-    "${BUILD_MAKE:-make}" test
-)
+    # `set -e' does not apply to a command that `if' tests, so && joins
+    # these.
+    if (cd "$work/$package" && perl Makefile.PL ${linguas:+"$linguas"} &&
+        "${BUILD_MAKE:-make}" test)
+    then
+        :
+    elif [ -n "${KEEP_GOING-}" ]; then
+        failed="$failed $package"
+    else
+        exit 1
+    fi
 done
+if [ -n "$failed" ]; then
+    echo "Failed:$failed" >&2
+    exit 1
+fi
