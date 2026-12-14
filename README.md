@@ -46,7 +46,7 @@ VMs. The other suites still run.
 Click a platform’s badge to see its runs.
 
 Pushes, pull requests, and the weekly Monday run at 06:23 UTC test siteconf
-commit `41f834b99978bbf5cf71c344d6a5ec3a2e3efb5b`.
+commit `9392c2eda792fa4aff276f0f0634521e75585e10`.
 To test another revision, use **Run workflow** and enter a branch, tag or commit
 from rapidcow/siteconf that contains the core package directories.
 The job needs only read access and uses no deployment credentials.
