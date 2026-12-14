@@ -1,0 +1,656 @@
+fuller this time!
+
+Run perl -e 'print "Git Bash default: $^X ($^O)\n";'
+  perl -e 'print "Git Bash default: $^X ($^O)\n";'
+  perl_bin=$(cygpath -u "$STRAWBERRY_BIN")
+  export PATH="$perl_bin:$PATH"
+  perl -e 'print "Testing with $^X ($^O)\n"; die "Expected native Windows Perl" unless $^O eq "MSWin32";'
+  export BUILD_MAKE="$(perl -MConfig -e 'print $Config{make};')"
+  command -v "$BUILD_MAKE"
+  if command -v msgfmt; then
+    msgfmt --version
+  fi
+  perl -MFile::Which -e 'print "Catalog compiler: ", (File::Which::which("msgfmt") || "Locale::Msgfmt"), "\n";'
+  ninja --version
+  doit --version
+  export GO_TASK="$(cygpath -m "$PWD/tools/task.exe")"
+  "$GO_TASK" --version
+  # redo needs a POSIX system; doit and Task do not.
+  # Run every package, to see past the first failure.
+  BACKENDS="doit task" KEEP_GOING=1 bash ./smoke upstream
+  shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+  env:
+    PATH: C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\site\bin;C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin;C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\c\bin;C:\Program Files\MongoDB\Server\7.0\bin;C:\vcpkg;C:\tools\zstd;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.11\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\WSL\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+    OPENSSL_PREFIX: C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\c
+    PERL5LIB: D:\a\siteconf-build\siteconf-build\local\lib\perl5;D:\a\siteconf-build\siteconf-build\local\lib\perl5\MSWin32-x64-multi-thread;D:\a\_actions\shogo82148\actions-setup-perl\v1\lib;
+    GOTOOLCHAIN: local
+    pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+    PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+    Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+    Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+    Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+    STRAWBERRY_BIN: C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin
+Git Bash default: perl (cygwin)
+Testing with C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe (MSWin32)
+/c/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/c/bin/gmake
+/c/Program Files/gettext-iconv/bin/msgfmt
+msgfmt.exe (GNU gettext-tools) 1.0
+Copyright (C) 1995-2026 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Written by Ulrich Drepper, Bruno Haible, and Daiki Ueno.
+Catalog compiler: C:\Program Files\gettext-iconv\bin\msgfmt.EXE
+1.12.0
+0.37.0
+lib @ C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit
+3.55.0
+Testing siteconf 2f17ee4bc1107dd138ce2c06c1f28890890b9f87
+Testing codesets
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for I18N::CodeSets
+Writing MYMETA.yml and MYMETA.json
+cp lib/RdKw/I18N/CodeSets/Functions.pm blib\lib\RdKw\I18N\CodeSets\Functions.pm
+cp lib/RdKw/I18N/CodeSets.pm blib\lib\RdKw\I18N\CodeSets.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::I18N::CodeSets 0.00_00, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+t/00-load.t .... ok
+t/codesets.t ... ok
+t/diag.t ....... ok
+t/functions.t .. ok
+t/globals.t .... ok
+t/io.t ......... ok
+All tests successful.
+Files=6, Tests=332,  2 wallclock secs ( 0.02 usr +  0.00 sys =  0.02 CPU)
+Result: PASS
+Testing textdomain
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for L10N::TextDomain
+Writing MYMETA.yml and MYMETA.json
+cp lib/RdKw/L10N/TextDomain.pm blib\lib\RdKw\L10N\TextDomain.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::L10N::TextDomain 0.00_00, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+t/00-load.t ...... ok
+t/globals.t ...... ok
+t/text-domain.t .. ok
+All tests successful.
+Files=3, Tests=53,  0 wallclock secs ( 0.01 usr +  0.00 sys =  0.01 CPU)
+Result: PASS
+Testing gengenlib
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::GenGenLib
+Writing MYMETA.yml and MYMETA.json
+cp lib/RdKw/WwW/GenGenLib/Manifest.pm blib\lib\RdKw\WwW\GenGenLib\Manifest.pm
+cp lib/RdKw/WwW/GenGenLib/Misc.pm blib\lib\RdKw\WwW\GenGenLib\Misc.pm
+cp lib/RdKw/WwW/GenGenLib/Core.pm blib\lib\RdKw\WwW\GenGenLib\Core.pm
+cp lib/RdKw/WwW/GenGenLib/Deps.pm blib\lib\RdKw\WwW\GenGenLib\Deps.pm
+cp lib/RdKw/WwW/GenGenLib.pm blib\lib\RdKw\WwW\GenGenLib.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::WwW::GenGenLib 0.01_00, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+t/00-load.t ... ok
+t/deps.t ...... ok
+t/just.t ...... ok
+t/make.t ...... ok
+t/manifest.t .. ok
+t/mdir.t ...... ok
+t/opts.t ...... ok
+t/path.t ...... ok
+t/string.t .... ok
+t/unicode.t ... skipped: locale_fs (cp1252) cannot encode our file names
+t/walk.t ...... ok
+All tests successful.
+Files=11, Tests=1363,  5 wallclock secs ( 0.05 usr +  0.05 sys =  0.09 CPU)
+Result: PASS
+Testing genlib
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::GenLib
+Writing MYMETA.yml and MYMETA.json
+cp lib/RdKw/WwW/GenLib.pm blib\lib\RdKw\WwW\GenLib.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::WwW::GenLib 0.03_00, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+t/00-load.t ..... ok
+t/file2uri.t .... ok
+t/joinpath.t .... ok
+t/parse_base.t .. ok
+t/relapath.t .... ok
+All tests successful.
+Files=5, Tests=179,  1 wallclock secs ( 0.03 usr +  0.01 sys =  0.05 CPU)
+Result: PASS
+Testing template-provider
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::GenGenLib::Template::Provider
+Writing MYMETA.yml and MYMETA.json
+cp lib/RdKw/WwW/GenGenLib/Template/Provider.pm blib\lib\RdKw\WwW\GenGenLib\Template\Provider.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::WwW::GenGenLib::Template::Provider 0.00_00, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+t/00-load.t ... ok
+t/provider.t .. ok
+t/unicode.t ... skipped: locale_fs (cp1252) cannot encode our file names
+All tests successful.
+Files=3, Tests=92,  1 wallclock secs ( 0.00 usr +  0.01 sys =  0.01 CPU)
+Result: PASS
+Testing siteconf-l10n
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::SiteConf::L10N
+Writing MYMETA.yml and MYMETA.json
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "pm_filter.pl" "C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\site/share/locale" <lib/RdKw/WwW/SiteConf/L10N.pm >blib\lib/RdKw/WwW/SiteConf/L10N.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" -MExtUtils::Command -e mkpath -- mo/en/LC_MESSAGES
+"C:\Program Files\gettext-iconv\bin\msgfmt.EXE" -o mo/en/LC_MESSAGES/siteconf.mo "po/en.po"
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" -MExtUtils::Command -e mkpath -- mo/zh/LC_MESSAGES
+"C:\Program Files\gettext-iconv\bin\msgfmt.EXE" -o mo/zh/LC_MESSAGES/siteconf.mo "po/zh.po"
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::WwW::SiteConf::L10N 0.03_00, LOCALEDIR C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\site/share/locale, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+t/00-load.t .. ok
+t/l10n.t ..... skipped: POSIX::LC_MESSAGES required
+All tests successful.
+Files=2, Tests=2,  0 wallclock secs ( 0.03 usr +  0.00 sys =  0.03 CPU)
+Result: PASS
+Testing siteconf
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::SiteConf
+Writing MYMETA.yml and MYMETA.json
+cp share\presets\web.config blib\lib\auto\share\dist\WwW-SiteConf\presets\web.config
+cp share\presets\tem.config blib\lib\auto\share\dist\WwW-SiteConf\presets\tem.config
+cp share\presets\web.render blib\lib\auto\share\dist\WwW-SiteConf\presets\web.render
+cp share\configure.in blib\lib\auto\share\dist\WwW-SiteConf\configure.in
+cp share\presets\tem.render blib\lib\auto\share\dist\WwW-SiteConf\presets\tem.render
+cp lib/RdKw/WwW/SiteConf/Configure.pod blib\lib\RdKw\WwW\SiteConf\Configure.pod
+cp lib/RdKw/WwW/SiteConf/Builder/Make.pm blib\lib\RdKw\WwW\SiteConf\Builder\Make.pm
+cp lib/RdKw/WwW/SiteConf/Manifest.pm blib\lib\RdKw\WwW\SiteConf\Manifest.pm
+cp lib/RdKw/WwW/SiteConf/Builder/Gmake.pm blib\lib\RdKw\WwW\SiteConf\Builder\Gmake.pm
+cp lib/RdKw/WwW/SiteConf/Syntax.pod blib\lib\RdKw\WwW\SiteConf\Syntax.pod
+cp lib/RdKw/WwW/SiteConf/Builder/Bmake.pm blib\lib\RdKw\WwW\SiteConf\Builder\Bmake.pm
+cp lib/RdKw/WwW/SiteConf/Misc.pm blib\lib\RdKw\WwW\SiteConf\Misc.pm
+cp lib/RdKw/WwW/SiteConf/Modifiers.pm blib\lib\RdKw\WwW\SiteConf\Modifiers.pm
+cp lib/RdKw/WwW/SiteConf.pm blib\lib\RdKw\WwW\SiteConf.pm
+cp lib/RdKw/WwW/SiteConf/Makefile.pm blib\lib\RdKw\WwW\SiteConf\Makefile.pm
+cp lib/RdKw/WwW/SiteConf/Render.pod blib\lib\RdKw\WwW\SiteConf\Render.pod
+cp lib/RdKw/WwW/SiteConf/Builder.pm blib\lib\RdKw\WwW\SiteConf\Builder.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" -MExtUtils::Command -e cp -- script/siteconf blib\script\siteconf
+pl2bat.bat blib\script\siteconf
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::WwW::SiteConf 0.03_00, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+# make ($MAKE): C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\c\bin\gmake.exe
+# BSD make ($BSD_MAKE): bmake: not found
+# GNU make ($GNU_MAKE): C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\c\bin\gmake.exe (GNU Make 4.4.1)
+t/00-load.t ..... ok
+t/bind.t ........ ok
+t/bytes.t ....... ok
+t/clean.t ....... ok
+t/configure.t ... ok
+t/diag.t ........ ok
+t/e2e-bmake.t ... skipped: no bmake
+t/e2e-dollar.t .. ok
+
+#   Failed test 'gmake builds it'
+#   at t/e2e-glob.t line 69.
+#          got: '2'
+#     expected: '0'
+# gmake[1]: Entering directory 'C:/Users/RUNNER~1/AppData/Local/Temp/MqA5I6n8_w'
+# [ -d site ] || mkdir -- site
+# [ -d site/feed ] || mkdir -- site/feed
+# [ -d site/feed/2024 ] || mkdir -- site/feed/2024
+# cp html/'feed/[year]/index.html' site/feed/2024/index.html
+# cp: target 'site/feed/2024/index.html' is not a directory
+# gmake[1]: *** [makefile:17: site/feed/2024/index.html] Error 1
+# gmake[1]: Leaving directory 'C:/Users/RUNNER~1/AppData/Local/Temp/MqA5I6n8_w'
+# Looks like you planned 10 tests but ran 5.
+# Looks like you failed 1 test of 5 run.
+t/e2e-glob.t .... 
+Dubious, test returned 1 (wstat 256, 0x100)
+Failed 6/10 subtests 
+t/e2e-make.t .... ok
+t/e2e-names.t ... ok
+
+#   Failed test '${^X}, ${.PERL} and ${.PERLPATH} with -Suse='
+#   at t/expand.t line 59.
+#          got: 'C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/bin/perl.exe
+# C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/bin/perl.exe
+# C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/bin/perl.exe
+# '
+#     expected: 'C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+# C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+# C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+# '
+# Looks like you failed 1 test of 49.
+t/expand.t ...... 
+Dubious, test returned 1 (wstat 256, 0x100)
+Failed 1/49 subtests 
+t/general.t ..... ok
+t/goals.t ....... ok
+
+#   Failed test 'HAVE is the path from the root: reports the reason'
+#   at t/graph.t line 288.
+#                   'E: html\a.html: You HAVE `a.html',
+# E: html\a.html: but I got `html\a.html'?
+# '
+#     doesn't match '(?^m:^.+: You HAVE `a\.html'.*\n^.+: but I got `html/a\.html')'
+
+#   Failed test 'HAVE of another file: reports the reason'
+#   at t/graph.t line 288.
+#                   'E: html\a.html: You HAVE `${A}/${a}/b.html' (aka `html\b.html'),
+# E: html\a.html: but I got `html\a.html'?
+# '
+#     doesn't match '(?^:but I got `html/a\.html')'
+
+#   Failed test 'tools: HAVE must agree'
+#   at t/graph.t line 386.
+#                   'E: gen\tool: You HAVE `gen/other' (aka `gen\other'),
+# E: but I got `gen\tool' from the rule for `a.html' (`C:\Users\RUNNER~1\AppData\Local\Temp\VobsmZzKLO\Makefile.in' line 1)?
+# '
+#     doesn't match '(?^:gen/tool: You HAVE `gen/other'.*\nE: but I got `gen(?^:[\\/])tool' from the rule for `a\.html' \(\S*Makefile\.in'? line 1\)\?)'
+
+#   Failed test 'absolute a: ${A}/${a}/x NEEDs the right file'
+#   at t/graph.t line 449.
+# [
+#   'C:/Users/RUNNER~1/AppData/Local/Temp/tvsySpzw37/a.html',
+#   'C:/Users/RUNNER~1/AppData/Local/Temp/tvsySpzw37/b.css',
+#   'site/.ok'
+# ]
+
+#   Failed test 'a name that is not ASCII is "quoted"'
+#   at t/graph.t line 541.
+#                   'E: goal `all' NEEDs "résumé.css"
+# E:  (in `C:\Users\RUNNER~1\AppData\Local\Temp\syIbvTi19X\MANIFEST' line 2),
+# E:   but cannot be made:
+# E:   source "html\\résumé.scss" is missing
+# E:    (rule at `C:\Users\RUNNER~1\AppData\Local\Temp\syIbvTi19X\Makefile.in' line 1).
+# E: 1 problem; no Makefile for you.
+# '
+#     doesn't match '(?^:source "html(?^:[\\/])r\x{e9}sum\x{e9}\.scss" is missing)'
+
+#   Failed test '... and formatted in ASCII under diag ascii'
+#   at t/graph.t line 547.
+#                   'E: goal `all' NEEDs "r\x{e9}sum\x{e9}.css"
+# E:  (in `C:\Users\RUNNER~1\AppData\Local\Temp\syIbvTi19X\MANIFEST' line 2),
+# E:   but cannot be made:
+# E:   source "html\\r\x{e9}sum\x{e9}.scss" is missing
+# E:    (rule at `C:\Users\RUNNER~1\AppData\Local\Temp\syIbvTi19X\Makefile.in' line 1).
+# E: 1 problem; no Makefile for you.
+# '
+#     doesn't match '(?^:source "html(?^:[\\/])r\\x\{e9\}sum\\x\{e9\}\.scss" is missing)'
+
+#   Failed test '... reported once'
+#   at t/graph.t line 863.
+#          got: '0'
+#     expected: '1'
+Error: NEED:: Invalid argument at t/graph.t line 42.
+# Looks like your test exited with 22 just after 180.
+t/graph.t ....... 
+Dubious, test returned 22 (wstat 5632, 0x1600)
+Failed 104/277 subtests 
+t/init.t ........ ok
+t/just.t ........ ok
+t/list.t ........ ok
+t/manifest.t .... ok
+
+#   Failed test 'a first prerequisite written with ${@:R} is the source'
+#   at t/modifiers.t line 293.
+#     Structures begin differing at:
+#          $got->[0] = 'html\blog\b.md'
+#     $expected->[0] = 'html/blog/b.md'
+# [
+#   'html\\blog\\b.md',
+#   'site\\blog/.ok'
+# ]
+E: goal `all' NEEDs `a'
+E:  (in `C:\Users\RUNNER~1\AppData\Local\Temp\p1yPJKbVsx\MANIFEST' line 2),
+E:   but cannot be made:
+E:   NEEDs `cmd \x \c'
+E:    (in header of `html\a' line 1),
+E:     which we don't seem to have.
+E: 1 problem; no Makefile for you.
+# Looks like your test exited with 255 just after 229.
+t/modifiers.t ... 
+Dubious, test returned 255 (wstat 65280, 0xff00)
+Failed 13/241 subtests 
+
+#   Failed test '-VVV: where each generator is'
+#   at t/options.t line 225.
+#                   'perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+# version "C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/lib/version.pm" 0.9934
+# Encode::Locale "C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/vendor/lib/Encode/Locale.pm" 1.05
+# File::ShareDir "C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/vendor/lib/File/ShareDir.pm" 1.118
+# I18N::CodeSets "C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/codesets/blib/lib/RdKw/I18N/CodeSets.pm" 0.00_00
+# L10N::TextDomain "C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/textdomain/blib/lib/RdKw/L10N/TextDomain.pm" 0.00_00
+# Template "C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/vendor/lib/Template.pm" 3.106
+# URI "C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib/URI.pm" 5.40
+# URI::Escape "C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib/URI/Escape.pm" 5.40
+# WwW::GenGenLib "C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/gengenlib/blib/lib/RdKw/WwW/GenGenLib.pm" 0.01_00
+# WwW::GenGenLib::Template::Provider "C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/template-provider/blib/lib/RdKw/WwW/GenGenLib/Template/Provider.pm" 0.00_00
+# WwW::GenLib "C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/genlib/blib/lib/RdKw/WwW/GenLib.pm" 0.03_00
+# siteconf "C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf/blib/lib/RdKw/WwW/SiteConf.pm" 0.03_00
+# WwW::SiteConf::L10N "C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-l10n/blib/lib/RdKw/WwW/SiteConf/L10N.pm" 0.03_00
+# generator broken "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\rjJyo8Lw59/RdKw/WwW/SiteConf/Builder/Broken.pm"
+# generator many "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\rjJyo8Lw59/RdKw/WwW/SiteConf/Builder/Many.pm"
+# generator needs-dep "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\rjJyo8Lw59/RdKw/WwW/SiteConf/Builder/NeedsDep.pm"
+# generator tmp "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\rjJyo8Lw59/RdKw/WwW/SiteConf/Builder/Tmp.pm"
+# argv:(=cp1252) env:(=cp1252) filesys:(=cp1252) stdin:(=utf-8-strict) stdout:(=utf-8-strict) stderr:(=utf-8-strict)
+# L10N domain "siteconf"
+# L10N locale directory "C:\\hostedtoolcache\\windows\\strawberry-perl\\5.42.3\\x64\\perl\\site/share/locale"
+# share directory "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmp.oiWAXBd6Hx\\siteconf\\blib\\lib\\auto\\share\\dist\\WwW-SiteConf"
+# '
+#     doesn't match '(?^m:^generator many "C\:\\Users\\RUNNER\~1\\AppData\\Local\\Temp\\rjJyo8Lw59/RdKw/WwW/SiteConf/Builder/Many\.pm"$)'
+# Looks like you failed 1 test of 55.
+t/options.t ..... 
+Dubious, test returned 1 (wstat 256, 0x100)
+Failed 1/55 subtests 
+t/pod-render.t .. ok
+t/render.t ...... ok
+t/strict.t ...... ok
+t/strings.t ..... ok
+t/unicode.t ..... skipped: locale_fs (cp1252) cannot encode our file names
+
+Test Summary Report
+-------------------
+t/e2e-glob.t  (Wstat: 256 (exited 1) Tests: 5 Failed: 1)
+  Failed test:  2
+  Non-zero exit status: 1
+  Parse errors: Bad plan.  You planned 10 tests but ran 5.
+t/expand.t    (Wstat: 256 (exited 1) Tests: 49 Failed: 1)
+  Failed test:  5
+  Non-zero exit status: 1
+t/graph.t     (Wstat: 5632 (exited 22) Tests: 180 Failed: 7)
+  Failed tests:  40, 42, 66, 77, 100-101, 175
+  Non-zero exit status: 22
+  Parse errors: Bad plan.  You planned 277 tests but ran 180.
+t/modifiers.t (Wstat: 65280 (exited 255) Tests: 229 Failed: 1)
+  Failed test:  207
+  Non-zero exit status: 255
+  Parse errors: Bad plan.  You planned 241 tests but ran 229.
+t/options.t   (Wstat: 256 (exited 1) Tests: 55 Failed: 1)
+  Failed test:  55
+  Non-zero exit status: 1
+Files=26, Tests=1693, 107 wallclock secs ( 0.17 usr +  0.08 sys =  0.25 CPU)
+Result: FAIL
+Failed 5/26 test programs. 11/1693 subtests failed.
+gmake: *** [makefile:915: test_dynamic] Error 255
+Testing siteconf-ninja
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::SiteConf::Builder::Ninja
+Writing MYMETA.yml and MYMETA.json
+cp lib/RdKw/WwW/SiteConf/Builder/Ninja.pm blib\lib\RdKw\WwW\SiteConf\Builder\Ninja.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::WwW::SiteConf::Builder::Ninja 0.03_00, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+# ninja ($NINJA): C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\c\bin\ninja.exe (1.12.0)
+t/00-load.t .... ok
+t/e2e-ninja.t .. skipped: build.ninja needs a POSIX sh
+t/names.t ...... ok
+t/ninja.t ...... ok
+All tests successful.
+Files=4, Tests=32,  1 wallclock secs ( 0.03 usr +  0.00 sys =  0.03 CPU)
+Result: PASS
+Testing siteconf-doit
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::SiteConf::Builder::Doit
+Writing MYMETA.yml and MYMETA.json
+cp lib/RdKw/WwW/SiteConf/Builder/Doit.pm blib\lib\RdKw\WwW\SiteConf\Builder\Doit.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::WwW::SiteConf::Builder::Doit 0.03_00, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+# doit ($PY_DOIT): C:\hostedtoolcache\windows\Python\3.13.17\x64\Scripts\doit.exe (0.37.0)
+t/00-load.t ... ok
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\doit_cmd.py", line 294, in run
+    return command.parse_execute(args)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\cmd_base.py", line 150, in parse_execute
+    return self.execute(params, args)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\cmd_base.py", line 570, in execute
+    return self._execute(**exec_params)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\cmd_run.py", line 265, in _execute
+    return runner.run_all(self.control.task_dispatcher())
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\runner.py", line 258, in run_all
+    self.run_tasks(task_dispatcher)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\runner.py", line 224, in run_tasks
+    base_fail = self.execute_task(node.task)
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\runner.py", line 179, in execute_task
+    self.reporter.execute_task(task)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\reporter.py", line 45, in execute_task
+    self.write('.  %s\n' % task.title())
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\reporter.py", line 29, in write
+    self.outstream.write(text)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u8336' in position 12: character maps to <undefined>
+
+#   Failed test 'run Unicode recipe'
+#   at t/doit.t line 56.
+#          got: '768'
+#     expected: '0'
+Error: Unsuccessful stat on filename containing newline at t/doit.t line 58.
+
+#   Failed test 'shell wrote the declared target'
+#   at t/doit.t line 58.
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\doit_cmd.py", line 294, in run
+    return command.parse_execute(args)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\cmd_base.py", line 150, in parse_execute
+    return self.execute(params, args)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\cmd_base.py", line 570, in execute
+    return self._execute(**exec_params)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\cmd_run.py", line 265, in _execute
+    return runner.run_all(self.control.task_dispatcher())
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\runner.py", line 258, in run_all
+    self.run_tasks(task_dispatcher)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\runner.py", line 224, in run_tasks
+    base_fail = self.execute_task(node.task)
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\runner.py", line 179, in execute_task
+    self.reporter.execute_task(task)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\reporter.py", line 45, in execute_task
+    self.write('.  %s\n' % task.title())
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\reporter.py", line 29, in write
+    self.outstream.write(text)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u8336' in position 12: character maps to <undefined>
+
+#   Failed test 'rebuild changed input'
+#   at t/doit.t line 62.
+#          got: '768'
+#     expected: '0'
+Error: Unsuccessful stat on filename containing newline at t/doit.t line 63.
+
+#   Failed test 'updated output'
+#   at t/doit.t line 63.
+#          got: undef
+#     expected: '15'
+# Looks like you failed 4 tests of 11.
+t/doit.t ...... 
+Dubious, test returned 4 (wstat 1024, 0x400)
+Failed 4/11 subtests 
+t/e2e-doit.t .. ok
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\doit_cmd.py", line 294, in run
+    return command.parse_execute(args)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\cmd_base.py", line 150, in parse_execute
+    return self.execute(params, args)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\cmd_base.py", line 570, in execute
+    return self._execute(**exec_params)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\cmd_run.py", line 265, in _execute
+    return runner.run_all(self.control.task_dispatcher())
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\runner.py", line 258, in run_all
+    self.run_tasks(task_dispatcher)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\runner.py", line 224, in run_tasks
+    base_fail = self.execute_task(node.task)
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\runner.py", line 180, in execute_task
+    return task.execute(self.stream)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\task.py", line 473, in execute
+    action_return = action.execute(task_stdout, task_stderr)
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\site-packages\doit\action.py", line 228, in execute
+    process = subprocess.Popen(
+        action,
+    ...<4 lines>...
+        env=env,
+        **subprocess_pkwargs)
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\subprocess.py", line 1555, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+#   Failed test 'build in cmdline'
+#   at t/modes.t line 52.
+#          got: '768'
+#     expected: '0'
+
+#   Failed test 'copied'
+#   at t/modes.t line 53.
+#          got: undef
+#     expected: '4'
+Error: No such file or directory at t/modes.t line 54.
+# Looks like your test exited with 2 just after 6.
+t/modes.t ..... 
+Dubious, test returned 2 (wstat 512, 0x200)
+Failed 39/43 subtests 
+
+Test Summary Report
+-------------------
+t/doit.t    (Wstat: 1024 (exited 4) Tests: 11 Failed: 4)
+  Failed tests:  8-11
+  Non-zero exit status: 4
+t/modes.t   (Wstat: 512 (exited 2) Tests: 6 Failed: 2)
+  Failed tests:  5-6
+  Non-zero exit status: 2
+  Parse errors: Bad plan.  You planned 43 tests but ran 6.
+Failed 2/4 test programs. 6/37 subtests failed.
+Files=4, Tests=37,  5 wallclock secs ( 0.03 usr +  0.01 sys =  0.05 CPU)
+Result: FAIL
+gmake: *** [makefile:866: test_dynamic] Error 2
+Testing siteconf-task
+Checking if your kit is complete...
+Looks good
+Generating a gmake-style Makefile
+Writing Makefile for WwW::SiteConf::Builder::Task
+Writing MYMETA.yml and MYMETA.json
+cp lib/RdKw/WwW/SiteConf/Builder/Task.pm blib\lib\RdKw\WwW\SiteConf\Builder\Task.pm
+"C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe" "-MExtUtils::Command::MM" "-MTest::Harness" "-e" "undef *Test::Harness::Switches; test_harness(0, 'blib\lib', 'blib\arch')" t/*.t
+# Testing RdKw::WwW::SiteConf::Builder::Task 0.03_00, Perl 5.042003, C:\hostedtoolcache\windows\strawberry-perl\5.42.3\x64\perl\bin\perl.exe
+# task ($GO_TASK): D:/a/siteconf-build/siteconf-build/tools/task.exe (3.55.0)
+t/00-load.t ... ok
+
+#   Failed test 'siteconf -i'
+#   at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/t/lib/E2E.pm line 72.
+# Can't locate RdKw/I18N/CodeSets.pm in @INC (you may need to install the RdKw::I18N::CodeSets module) (@INC entries checked: C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/t/lib:C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/blib/lib:C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/blib/arch:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/codesets/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/gengenlib/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/genlib/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-l10n/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-doit/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-ninja/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/template-provider/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/textdomain/blib/lib:D:/a/_actions/shogo82148/actions-setup-perl/v1/lib:C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib/MSWin32-x64-multi-thread:C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib:C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/vendor/lib:C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/lib:C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib/MSWin32-x64-multi-thread C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/vendor/lib C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/lib .) at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf/blib/script/siteconf line 593.
+# BEGIN failed--compilation aborted at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf/blib/script/siteconf line 593.
+
+#   Failed test './configure'
+#   at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/t/lib/E2E.pm line 72.
+# Can't open perl script "./configure": No such file or directory
+
+#   Failed test 'siteconf -g -G task'
+#   at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/t/lib/E2E.pm line 72.
+# Can't locate RdKw/I18N/CodeSets.pm in @INC (you may need to install the RdKw::I18N::CodeSets module) (@INC entries checked: C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/t/lib:C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/blib/lib:C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/blib/arch:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/codesets/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/gengenlib/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/genlib/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-l10n/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-doit/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-ninja/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/template-provider/blib/lib:C:/Users/RUNNER~1/AppData/Local/Temp/tmp.oiWAXBd6Hx/textdomain/blib/lib:D:/a/_actions/shogo82148/actions-setup-perl/v1/lib:C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib/MSWin32-x64-multi-thread:C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib:C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/vendor/lib:C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/lib:C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib/MSWin32-x64-multi-thread C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/site/lib C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/vendor/lib C:/hostedtoolcache/windows/strawberry-perl/5.42.3/x64/perl/lib .) at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf/blib/script/siteconf line 593.
+# BEGIN failed--compilation aborted at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf/blib/script/siteconf line 593.
+
+#   Failed test 'task basic'
+#   at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/t/lib/E2E.pm line 72.
+# ::error title=Task failed::task: No Taskfile found at "" (or any of the parent directories). Run `task --init` to create a new Taskfile.
+# task: No Taskfile found at "" (or any of the parent directories). Run `task --init` to create a new Taskfile.
+
+#   Failed test 'task basic: sub built'
+#   at t/e2e-task.t line 27.
+
+#   Failed test 'task: path'
+#   at t/e2e-task.t line 29.
+#                   undef
+#     doesn't match '(?^:path=sub/index\.html)'
+
+#   Failed test 'task again'
+#   at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/t/lib/E2E.pm line 72.
+# ::error title=Task failed::task: No Taskfile found at "" (or any of the parent directories). Run `task --init` to create a new Taskfile.
+# task: No Taskfile found at "" (or any of the parent directories). Run `task --init` to create a new Taskfile.
+
+#   Failed test 'task (default goal)'
+#   at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/t/lib/E2E.pm line 72.
+# ::error title=Task failed::task: No Taskfile found at "" (or any of the parent directories). Run `task --init` to create a new Taskfile.
+# task: No Taskfile found at "" (or any of the parent directories). Run `task --init` to create a new Taskfile.
+
+#   Failed test 'task all'
+#   at t/e2e-task.t line 32.
+
+#   Failed test 'task clean'
+#   at C:/Users/runneradmin/AppData/Local/Temp/tmp.oiWAXBd6Hx/siteconf-task/t/lib/E2E.pm line 72.
+# ::error title=Task failed::task: No Taskfile found at "" (or any of the parent directories). Run `task --init` to create a new Taskfile.
+# task: No Taskfile found at "" (or any of the parent directories). Run `task --init` to create a new Taskfile.
+# Looks like you failed 10 tests of 13.
+t/e2e-task.t .. 
+Dubious, test returned 10 (wstat 2560, 0xa00)
+Failed 10/13 subtests 
+Error: x*: Invalid argument at t/names.t line 48.
+# Looks like your test exited with 22 before it could output anything.
+t/names.t ..... 
+Dubious, test returned 22 (wstat 5632, 0x1600)
+Failed 29/29 subtests 
+t/task.t ...... ok
+
+Test Summary Report
+-------------------
+t/e2e-task.t (Wstat: 2560 (exited 10) Tests: 13 Failed: 10)
+  Failed tests:  1-5, 7-8, 10-12
+  Non-zero exit status: 10
+t/names.t   (Wstat: 5632 (exited 22) Tests: 0 Failed: 0)
+  Non-zero exit status: 22
+Failed 2/4 test programs. 10/56 subtests failed.
+  Parse errors: Bad plan.  You planned 29 tests but ran 0.
+Files=4, Tests=56,  1 wallclock secs ( 0.00 usr +  0.03 sys =  0.03 CPU)
+Result: FAIL
+gmake: *** [makefile:868: test_dynamic] Error 255
+Failed: siteconf siteconf-doit siteconf-task
+Error: Process completed with exit code 1.
