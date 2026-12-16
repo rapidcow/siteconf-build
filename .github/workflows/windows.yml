@@ -9,7 +9,7 @@ on:
     inputs:
       siteconf_ref:
         description: Branch, tag or commit in rapidcow/siteconf
-        default: 7f59284b50d616bdf181821cb4e8c005fa3ce6d9
+        default: fc7b0a99bcf48f3ac6b764d4907859b89d10aebc
         required: true
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rapidcow/siteconf
-          ref: ${{ inputs.siteconf_ref || '7f59284b50d616bdf181821cb4e8c005fa3ce6d9' }}
+          ref: ${{ inputs.siteconf_ref || 'fc7b0a99bcf48f3ac6b764d4907859b89d10aebc' }}
           path: upstream
           persist-credentials: false
       - uses: shogo82148/actions-setup-perl@v1
