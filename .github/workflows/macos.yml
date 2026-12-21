@@ -9,7 +9,7 @@ on:
     inputs:
       siteconf_ref:
         description: Branch, tag or commit in rapidcow/siteconf
-        default: fd0695561801b9f8b94b309bfeb2230684c036e9
+        default: 4261ef49d8ed21967fc388ceb057fd47922dcdd4
         required: true
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rapidcow/siteconf
-          ref: ${{ inputs.siteconf_ref || 'fd0695561801b9f8b94b309bfeb2230684c036e9' }}
+          ref: ${{ inputs.siteconf_ref || '4261ef49d8ed21967fc388ceb057fd47922dcdd4' }}
           path: upstream
           persist-credentials: false
       - name: Fetch redo and doit
